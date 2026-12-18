@@ -40,3 +40,9 @@ This is the same cut with new type only, rendered by `render_brandtype.py`.
   - **antique gold** on the cream backgrounds;
   - **champagne gold**, with a soft shadow, over footage.
 - **Gold accents:** "sit…", "who you are.", *lounge*, "YOU", "Collection", the N° numbers, the six personality names, "has a personality." / "should too.", "yours.", and ENQUIRE ON WHATSAPP.
+
+## Glass-caption version: `../TLC_LoungePersonalities_Luxury_Glass.mp4`
+This is the brand-type version with new captions, rendered by `render_glass.py`.
+- **No numbering:** each caption reads COLLECTION · PIECE, then the name, then the traits.
+- **Frosted-glass card:** the solid cream band is replaced by a card with rounded corners, a fine white edge and a soft shadow. The frost is a blurred, cream-tinted mirror of the scene just above the card, so the source's burned-in labels never show through.
+- **Legible gold:** the names and the closing lines sit on the glass in Figtree ExtraBold, with a deeper antique-gold gradient.
