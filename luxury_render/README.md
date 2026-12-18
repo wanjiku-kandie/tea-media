@@ -32,3 +32,11 @@ Every transition is centred on a beat. There are no hard cuts and no sound effec
 The renderer adds the finishing in code: grade, halation, vignette, grain, light leaks, gold sheen and type.
 
 Fonts (SIL Open Font License): Instrument Serif and Poppins, from google/fonts.
+
+## Brand-type version: `../TLC_LoungePersonalities_Luxury_BrandType.mp4`
+This is the same cut with new type only, rendered by `render_brandtype.py`.
+- **Font:** all on-screen text is set in **Figtree** (SIL OFL; included here as `Figtree.ttf`), weights 400–800, with tight tracking. Figtree is the closest open-licence match to the wordmark in the Lounge Collective logo. If you have the logo's original font file, swap it in through the `F_*` constants.
+- **Colours:** black (#141312) with two metallic gold gradients:
+  - **antique gold** on the cream backgrounds;
+  - **champagne gold**, with a soft shadow, over footage.
+- **Gold accents:** "sit…", "who you are.", *lounge*, "YOU", "Collection", the N° numbers, the six personality names, "has a personality." / "should too.", "yours.", and ENQUIRE ON WHATSAPP.
