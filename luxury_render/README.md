@@ -1,0 +1,34 @@
+# TLC: "What your lounge collection says about you", luxury cut (hook option B)
+
+Output: `../TLC_LoungePersonalities_Luxury.mp4`, 1080×1920, 30 fps, 44.5 s, music only, about −14 LUFS.
+
+## Timeline (beats of the source track, 124 BPM; 1 beat = 0.483 s)
+
+| Beats | Time | Section | Transition in |
+|---|---|---|---|
+| 0–6 | 0.0–2.9 s | Hook B: *Tell me where you sit… / …and I'll tell you who you are.* | (open on warm light leak) |
+| 6–12 | 2.9–5.8 s | Title: WHAT YOUR *lounge collection* SAYS ABOUT YOU | chairs fade |
+| 12–16 | 5.8–7.7 s | Chapter card: The Oak & Cane Collection | feathered vertical wipe |
+| 16–24 | 7.7–11.6 s | N°01 The Soft Life (sofa) | dip through cream |
+| 24–32 | 11.6–15.5 s | N°02 The Planner (armchair) | dissolve |
+| 32–40 | 15.5–19.3 s | N°03 The Grounded One (coffee table) | luma dissolve |
+| 40–44 | 19.3–21.3 s | Chapter card: The Brushed Gold Collection | light-leak dissolve |
+| 44–52 | 21.3–25.1 s | N°04 The Main Character (sofa, gold sheen) | feathered horizontal wipe |
+| 52–60 | 25.1–29.0 s | N°05 The Icon (armchair, gold sheen) | zoom-through |
+| 60–68 | 29.0–32.9 s | N°06 The Dreamer (coffee table, gold sheen) | reflection bloom |
+| 68–72 | 32.9–34.8 s | EVERY PIECE *has a personality.* | dissolve + leak (music returns) |
+| 72–76 | 34.8–36.7 s | YOUR EVENT *should too.* | zoom-through |
+| 76–84 | 36.7–40.6 s | Polaroid recap + *Let's curate yours.* | dip through cream |
+| 84–92 | 40.6–44.5 s | Brand end card + ENQUIRE ON WHATSAPP | long dissolve |
+
+Every transition is centred on a beat. There are no hard cuts and no sound effects.
+
+## Rebuild
+1. Make the slow-motion clips: `make_slowmo_clips.sh` (set `SRC` and `OUT`).
+2. Audio: `python3 audio.py SRC.mp4 music.wav`. The audio is the source reel's own track, re-sequenced on its beat grid.
+3. Video: `python3 render.py SRC.mp4 CLIPDIR FONTDIR video.mp4`.
+4. Mux the video and music with `loudnorm=I=-14:TP=-1.5:LRA=11`, then encode in two passes at 9 Mbps.
+
+The renderer adds the finishing in code: grade, halation, vignette, grain, light leaks, gold sheen and type.
+
+Fonts (SIL Open Font License): Instrument Serif and Poppins, from google/fonts.
