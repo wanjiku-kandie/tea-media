@@ -179,7 +179,7 @@ Existing TLC end card (`SRC 25.0–31.0`), staggered:
 | 29.0 | *Curate your lounge.* |
 | 29.4 | loungecollective.com |
 | 29.8 | WhatsApp 0184 210 681 |
-| 30.2 | @thelounge­collectiveke |
+| 30.2 | @theloungecollectiveke |
 
 Hold to 33.0. The cream matches the cream of Scene 1, so the loop back to the start is seamless.
 
