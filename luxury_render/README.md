@@ -80,3 +80,13 @@ All five are rendered by `render_formats.py`: `FMT=reel|tiktok|story|square|feed
 - **Per-format layout:** every format has its own layout (`LAY`), not a crop of the 9:16 master.
 - **Footage framing:** each shot is re-framed per format (`WIN`).
 - **End card:** in the shorter formats, the brand card is scaled whole so all contact details stay visible.
+
+## Label patches removed (all versions)
+
+The source footage has "1 Oak & Cane" / "2 Brushed Gold" labels burned in (x 64–717, y 1400–1553). Earlier cuts painted them out, which left a soft, blurry patch that read as a glass caption box. This version removes every patch:
+
+- **Coffee table (The Grounded One), Planner armchair:** `plate_fill.py` matches each frame to the source's split-screen footage of the same piece (SIFT + RANSAC homography) and fills the label area with that real footage.
+- **Soft Life sofa:** the inpainted fill over plain carpet (`delabel.py`) was already clean and is kept.
+- **Gold pieces and both closing shots:** reframed in `render_formats.py` (`frame_safe`) to use only the picture above y 1392, so nothing is painted. The frame is right-anchored so the corner logo stays whole; the 9:16 versions get a gentle 1.38× push-in on these shots.
+
+Render: `FMT=reel|square|feed34|tiktok|story BPM=119.95 END_BEAT=96 python3 render_formats.py SRC clips4 fonts out.mp4 previews/` (leave out BPM / END_BEAT for the original track). Encode: `encode.sh render.mp4 music.wav <bitrate> final.mp4`.

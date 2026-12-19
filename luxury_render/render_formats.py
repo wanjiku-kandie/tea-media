@@ -30,6 +30,15 @@ LAY = {
 # Where each clip is framed when the format is shorter than the 9:16 source (window centre, source pixels)
 WIN = {"square": dict(oak_sofa=640, oak_arm=1380, oak_table=1380, gold_sofa=1150, gold_arm=1140, gold_table=1250, hero_tree=1000, hero_gold=1300, _bg=700),
        "feed34": dict(oak_sofa=820, oak_arm=1200, oak_table=1200, gold_sofa=1120, gold_arm=1120, gold_table=1200, hero_tree=980, hero_gold=1200, _bg=800)}.get(FMT, {})
+# Shots whose burned-in label sat over furniture: framed only from the picture above the label (source rows < 1392),
+# so no painted area is ever on screen. Horizontal framing point per clip (source pixels).
+SAFE_Y = 1392
+SAFE_CX = dict(gold_sofa=9999, gold_arm=9999, gold_table=9999, hero_tree=9999, hero_gold=9999)   # right-anchored: keeps the corner logo whole
+def frame_safe(arr, name):
+    s_ = max(1.0, H / SAFE_Y); wh, ww = H / s_, W / s_
+    cx = min(max(SAFE_CX[name], ww / 2), SW - ww / 2); y1 = SAFE_Y; y0 = y1 - wh
+    return np.asarray(Image.fromarray(arr).resize((W, H), Image.LANCZOS, box=(cx - ww / 2, y0, cx + ww / 2, y1)))
+def framed(arr, name): return frame_safe(arr, name) if name in SAFE_CX else frame_win(arr, name)
 def frame_win(arr, name):
     """Crop a 9:16 source frame to this format's height around the clip's framing point."""
     if H == SH: return arr
@@ -344,7 +353,7 @@ def piece(b0, b1, clipname, num, coll, kind, name, traits, move, sheen=False):
     @seg(b0, b1)
     def shot(fr):
         fr_ = min(max(fr, s0), s1); u = (fr_ - s0) / (s1 - s0)
-        raw = clip(clipname); arr = frame_win(sample(raw, u * (len(raw) - 1)), clipname)
+        raw = clip(clipname); arr = framed(sample(raw, u * (len(raw) - 1)), clipname)
         z, cx, cy = move(sine_io(u)); arr = grade(zoom(arr, z, cx, cy))
         if sheen: arr = gold_sheen(arr, (fr - F(b0 + 3)) / 24)
         cv = Image.fromarray(arr).convert("RGBA")
@@ -363,7 +372,7 @@ def hero(b0, b1, clipname, top, line, move, leak=None):
     def shot(fr):
         fr_ = min(max(fr, s0), s1); u = (fr_ - s0) / (s1 - s0)
         raw = clip(clipname); z, cx, cy = move(sine_io(u))
-        arr = grade(zoom(frame_win(sample(raw, u * (len(raw) - 1)), clipname), z, cx, cy)); cv = Image.fromarray(arr).convert("RGBA")
+        arr = grade(zoom(framed(sample(raw, u * (len(raw) - 1)), clipname), z, cx, cy)); cv = Image.fromarray(arr).convert("RGBA")
         k = fr - F(b0); ex = fr - (F(b1) - 7 - 10)
         place(cv, tt, 72, LAY["tt_y"], k - 3, rise=10, exit_k=ex, exit_dur=10)
         place(cv, tl, 52, LAY["tl_y"], k - F(0.6), rise=24, exit_k=ex, exit_dur=10)
