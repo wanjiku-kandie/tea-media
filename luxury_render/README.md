@@ -53,3 +53,16 @@ This version is rendered by `render_minimal.py` from clips that `delabel.py` has
 - **No caption boxes:** names are in soft champagne gold and descriptions in white (Figtree), with only a diffuse shadow.
 - **Caption timing:** each caption enters about 0.25 s into its shot, holds for about 3 s, then fades out completely before the transition.
 - **Label removal:** the source's burned-in labels are painted out by `delabel.py`, using OpenCV Telea inpainting plus texture borrowed from below each label. The fill is clean over carpet and upholstery. A soft smudge remains on the gold lattice tables and the coffee-table slats. Clean source exports would remove it.
+
+## Final versions (client-ready)
+| File | Music | Length |
+|---|---|---|
+| `../TLC_LoungePersonalities_Final_OriginalMusic.mp4` | source reel track, 124 BPM | 44.5 s |
+| `../TLC_LoungePersonalities_Final_NewMusic.mp4` | original instrumental generated with vidIQ (royalty-free), 120 BPM | 48.0 s |
+
+Both are rendered by `render_final.py`. Changes from the minimal version:
+- larger recap polaroids;
+- larger hook chairs, with their cut-out background matched to the paper;
+- captions moved up, clear of Instagram's username and caption overlay.
+
+To render the new-music version: `BPM=119.95 END_BEAT=96 python3 render_final.py ...`, with audio from `audio_newtrack.py new_track_120bpm.mp3 music.wav`. `beat.py` measures a track's tempo, first-beat offset and per-beat energy.
