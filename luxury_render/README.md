@@ -46,3 +46,10 @@ This is the brand-type version with new captions, rendered by `render_glass.py`.
 - **No numbering:** each caption reads COLLECTION · PIECE, then the name, then the traits.
 - **Frosted-glass card:** the solid cream band is replaced by a card with rounded corners, a fine white edge and a soft shadow. The frost is a blurred, cream-tinted mirror of the scene just above the card, so the source's burned-in labels never show through.
 - **Legible gold:** the names and the closing lines sit on the glass in Figtree ExtraBold, with a deeper antique-gold gradient.
+
+## Minimal version: `../TLC_LoungePersonalities_Luxury_Minimal.mp4`
+This version is rendered by `render_minimal.py` from clips that `delabel.py` has cleaned.
+- **No numbering:** the chapter cards read "The Oak & Cane Collection" and "The Brushed Gold Collection".
+- **No caption boxes:** names are in soft champagne gold and descriptions in white (Figtree), with only a diffuse shadow.
+- **Caption timing:** each caption enters about 0.25 s into its shot, holds for about 3 s, then fades out completely before the transition.
+- **Label removal:** the source's burned-in labels are painted out by `delabel.py`, using OpenCV Telea inpainting plus texture borrowed from below each label. The fill is clean over carpet and upholstery. A soft smudge remains on the gold lattice tables and the coffee-table slats. Clean source exports would remove it.
