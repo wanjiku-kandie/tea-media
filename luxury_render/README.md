@@ -66,3 +66,17 @@ Both are rendered by `render_final.py`. Changes from the minimal version:
 - captions moved up, clear of Instagram's username and caption overlay.
 
 To render the new-music version: `BPM=119.95 END_BEAT=96 python3 render_final.py ...`, with audio from `audio_newtrack.py new_track_120bpm.mp3 music.wav`. `beat.py` measures a track's tempo, first-beat offset and per-beat energy.
+
+## Platform versions (new 120 BPM track, 48 s)
+| File | Size | For |
+|---|---|---|
+| `../TLC_LoungePersonalities_Final_NewMusic.mp4` | 1080×1920 | Instagram Reels (master) |
+| `../TLC_LoungePersonalities_Feed_1x1.mp4` | 1080×1080 | Instagram/Facebook feed, square |
+| `../TLC_LoungePersonalities_Feed_3x4.mp4` | 1080×1440 | Instagram feed, the new 3:4 grid size |
+| `../TLC_LoungePersonalities_TikTok_9x16.mp4` | 1080×1920 | TikTok: captions clear of the right-hand buttons and bottom caption area |
+| `../TLC_LoungePersonalities_Story_9x16.mp4` | 1080×1920 | Stories: captions clear of the top ~250 px and bottom ~340 px |
+
+All five are rendered by `render_formats.py`: `FMT=reel|tiktok|story|square|feed34 BPM=119.95 END_BEAT=96 python3 render_formats.py SRC CLIPDIR FONTDIR OUT`.
+- **Per-format layout:** every format has its own layout (`LAY`), not a crop of the 9:16 master.
+- **Footage framing:** each shot is re-framed per format (`WIN`).
+- **End card:** in the shorter formats, the brand card is scaled whole so all contact details stay visible.
