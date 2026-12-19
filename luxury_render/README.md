@@ -90,3 +90,7 @@ The source footage has "1 Oak & Cane" / "2 Brushed Gold" labels burned in (x 64â
 - **Gold pieces and both closing shots:** reframed in `render_formats.py` (`frame_safe`) to use only the picture above y 1392, so nothing is painted. The frame is right-anchored so the corner logo stays whole; the 9:16 versions get a gentle 1.38Ã— push-in on these shots.
 
 Render: `FMT=reel|square|feed34|tiktok|story BPM=119.95 END_BEAT=96 python3 render_formats.py SRC clips4 fonts out.mp4 previews/` (leave out BPM / END_BEAT for the original track). Encode: `encode.sh render.mp4 music.wav <bitrate> final.mp4`.
+
+## Planner armchair seam fix
+
+The clean-plate fill on the Planner armchair left a visible lighter rectangle on the seat: the split-screen footage is shot from a different angle, so it never quite lined up. `seg_fill.py` replaces it for that clip. Nothing foreign is pasted in. It finds the cushion's edge just above and below the label in every frame, then fills the cushion side only from cushion pixels and the carpet/wood side only from those, with a soft edge between them. A full-resolution correction matches every border pixel, and faint real fabric grain is added. The result is checked to be steadier frame to frame than the surrounding footage.
